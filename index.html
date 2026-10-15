@@ -8,13 +8,14 @@
   <link rel="preload" href="fonts/homepage/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/homepage/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/homepage.css">
+  <script src="js/homepage.js" defer></script>
 </head>
 <body>
 <div id="homepage">
   <main class="academic-page">
     <header class="intro">
       <div class="intro-info">
-        <h1>Yushan Liu <span class="chinese-name">刘昱杉</span></h1>
+        <h1>Yushan Liu <span class="chinese-name">刘 昱杉</span></h1>
         <nav class="contact" aria-label="Contact links">
           <a href="mailto:liu-ys24@mails.tsinghua.edu.cn">Email</a><span aria-hidden="true">/</span>
           <a href="https://scholar.google.com/citations?user=eNcN3SYAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer">Google Scholar</a>
@@ -33,14 +34,16 @@
     </div>
     <section aria-labelledby="news-heading">
       <h2 id="news-heading">News</h2>
-      <dl class="news">
-        <dt>2026.10</dt><dd>Yushan received the 2nd Scholarship from Tsinghua University.</dd>
-        <dt>2026.07</dt><dd>Yushan received the IROS 2026 Travel Grant. See you in Pittsburgh!</dd>
-        <dt>2026.06</dt><dd>One paper has been accepted by IROS 2026.</dd>
-        <dt>2026.02</dt><dd>Our paper <b>AVR</b> has been accepted by ICRA 2026!</dd>
-        <dt>2026.02</dt><dd>Yushan received the ICRA 2026 Travel Grant. See you in Vienna!</dd>
-        <dt>2025.06</dt><dd>One paper has been accepted by IROS 2025.</dd>
-      </dl>
+      <div class="news-scroll" aria-labelledby="news-heading">
+        <dl class="news">
+          <dt>2026.10</dt><dd>Yushan received the 2nd Scholarship from Tsinghua University.</dd>
+          <dt>2026.07</dt><dd>Yushan received the IROS 2026 Travel Grant. See you in Pittsburgh!</dd>
+          <dt>2026.06</dt><dd>One paper has been accepted by IROS 2026.</dd>
+          <dt>2026.02</dt><dd>Yushan received the ICRA 2026 Travel Grant. See you in Vienna!</dd>
+          <dt>2026.02</dt><dd>Our paper <b>AVR</b> has been accepted by ICRA 2026!</dd>
+          <dt>2025.06</dt><dd>One paper has been accepted by IROS 2025.</dd>
+        </dl>
+      </div>
     </section>
     <section aria-labelledby="research-heading">
       <h2 id="research-heading">Selected Publications</h2>
@@ -138,8 +141,7 @@
         <li><strong>2nd Scholarship</strong> – Tsinghua University, 2026</li>
       </ul>
     </section>
-    <section class="visit-map" aria-labelledby="visit-map-heading">
-      <h2 id="visit-map-heading">Visit Map</h2>
+    <section class="visit-map" aria-label="Visitor map">
       <div class="visit-map-content">
         <script type="text/javascript" id="mapmyvisitors" src="//mapmyvisitors.com/map.js?d=nYAAEACPORTUZ0jyzFuPujUsfFCV52FWPoiyzUoaegc&cl=ffffff&w=a"></script>
       </div>

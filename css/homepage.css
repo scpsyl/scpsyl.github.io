@@ -101,6 +101,9 @@ a:focus-visible {
   #homepage .portrait { display: block; grid-column: 2; grid-row: 1; width: 150px; height: auto; }
   #homepage .contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 13px; row-gap: 4px; margin: 0; font-size: var(--author-size); }
   #homepage .contact span { color: var(--secondary-ink); }
+  #homepage .news-scroll { overflow-y: auto; scrollbar-width: thin; }
+  #homepage .news-scroll.is-scrollable { scrollbar-gutter: stable; }
+  #homepage .news-scroll:focus-visible { outline: 2px solid var(--link-ink); outline-offset: 4px; }
   #homepage .news { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 5px 17px; margin: 0; font-size: var(--author-size); }
   #homepage .news dt { color: var(--secondary-ink); font-variant-numeric: lining-nums tabular-nums; }
   #homepage .news dd { margin: 0; }
@@ -126,7 +129,7 @@ a:focus-visible {
   #homepage .awards { padding: 0 0 0 19px; margin: 0; font-size: var(--author-size); }
   #homepage .awards li { padding-left: 4px; margin: 0 0 9px; }
   #homepage .awards strong { font-weight: 500; }
-  #homepage .site-footer { margin-top: 45px; padding-top: 18px; font-size: 12px; color: var(--secondary-ink); }
+  #homepage .site-footer { margin-top: 45px; padding-top: 18px; font-size: 12px; color: var(--secondary-ink); text-align: center; }
   #homepage .site-footer p { margin: 0; }
   @media (max-width: 560px) {
     #homepage .bio-layout { display: flow-root; }
@@ -151,11 +154,15 @@ a:focus-visible {
 
 #homepage .visit-map-content {
   max-width: 520px;
+  margin-inline: auto;
+  text-align: center;
 }
 
 #homepage .visit-map-content img,
 #homepage .visit-map-content iframe {
+  display: block;
   max-width: 100%;
+  margin-inline: auto;
 }
 
 #homepage .visit-map-content img {
