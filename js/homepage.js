@@ -36,9 +36,7 @@
 (() => {
   const section = document.querySelector('.visit-map');
   const container = section?.querySelector('.visit-map-content');
-  // Keep local previews and the github.io mirror out of the existing counter.
-  if (!container || !['hansf.me', 'www.hansf.me'].includes(location.hostname)) return;
-  if (document.getElementById('mapmyvisitors')) return;
+  if (!container || document.getElementById('mapmyvisitors')) return;
 
   section.hidden = false;
   section.classList.add('is-loading');
