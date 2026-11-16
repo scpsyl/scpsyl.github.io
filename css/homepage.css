@@ -76,7 +76,7 @@ a:focus-visible {
     --body-size: 16.5px;
     --paper-size: 16.5px;
     --author-size: 14px;
-    --name-size: 44px;
+    --name-size: 40px;
     background: var(--paper); color: var(--ink);
     font: 400 var(--body-size)/1.65 var(--reading-font);
     font-optical-sizing: auto;
@@ -90,8 +90,18 @@ a:focus-visible {
   #homepage p { margin: 0 0 13px; }
   #homepage a { color: var(--link-ink); text-decoration: none; }
   #homepage a:hover { text-decoration: underline; }
+  #homepage .brand-link { color: var(--brand-color, var(--link-ink)); font-weight: inherit; }
+  #homepage .brand-start { white-space: nowrap; }
+  #homepage .brand-logo { display: inline-block; height: 1em; width: auto; margin-inline-end: 0.32em; object-fit: contain; vertical-align: -0.14em; }
+  #homepage .brand-tsinghua { --brand-color: light-dark(#7c2e9a, #cb9ee1); }
+  #homepage .brand-jilin { --brand-color: light-dark(#3a5dae, #9bb8f0); }
+  #homepage .brand-sjtu { --brand-color: light-dark(#b60000, #ff9e99); }
+  #homepage .brand-seed { --brand-color: light-dark(#315ab3, #90b5ff); }
+  #homepage .brand-amap { --brand-color: light-dark(#006fe0, #80baff); }
+  #homepage .brand-jdt { --brand-color: light-dark(#e1251b, #ff9289); }
   #homepage h1, #homepage h2 { font-family: var(--heading-font); color: var(--ink); font-optical-sizing: auto; }
   #homepage h1 { font-size: var(--name-size); font-weight: 400; line-height: 1.12; letter-spacing: -0.7px; margin: 0 0 10px; }
+  #homepage .english-name { display: inline-block; white-space: nowrap; }
   #homepage .chinese-name { font-family: 'Homepage Name Serif', 'Songti SC', 'Noto Serif CJK SC', serif; font-size: 24px; letter-spacing: 1px; white-space: nowrap; font-weight: 400; display: inline-block; margin-left: 8px; }
   #homepage h2 { font-size: 28px; font-weight: 400; line-height: 1.2; letter-spacing: -0.25px; margin: 30px 0 15px; }
   #homepage .intro { margin-bottom: 17px; text-align: center; }
@@ -107,6 +117,8 @@ a:focus-visible {
   #homepage .news { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 5px 17px; margin: 0; font-size: var(--author-size); }
   #homepage .news dt { color: var(--secondary-ink); font-variant-numeric: lining-nums tabular-nums; }
   #homepage .news dd { margin: 0; }
+  #homepage .publication-note { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: -6px 0 0; font-size: 12px; line-height: 1.5; color: var(--secondary-ink); }
+  #homepage .publication-note span { white-space: nowrap; }
   #homepage .publication { display: grid; grid-template-columns: 154px minmax(0, 1fr); gap: 24px; align-items: center; margin: 24px 0 34px; }
   #homepage .publication:last-child { margin-bottom: 0; }
   #homepage .teaser { width: 100%; height: auto; display: block; }
@@ -131,10 +143,11 @@ a:focus-visible {
   #homepage .awards strong { font-weight: 500; }
   #homepage .site-footer { margin-top: 45px; padding-top: 18px; font-size: 12px; color: var(--secondary-ink); text-align: center; }
   #homepage .site-footer p { margin: 0; }
+  #homepage .site-footer .last-updated { margin-top: 6px; }
   @media (max-width: 560px) {
     #homepage .bio-layout { display: flow-root; }
     #homepage .portrait { float: right; width: 96px; height: auto; margin: 4px 0 10px 18px; }
-    #homepage h1 { font-size: 36px; }
+    #homepage h1 { font-size: clamp(30px, 8.5vw, 36px); }
     #homepage .chinese-name { display: block; font-size: 21px; margin: 8px 0 0; }
     #homepage .publication { grid-template-columns: 1fr; gap: 13px; }
     #homepage .teaser { max-width: 240px; }
@@ -142,6 +155,12 @@ a:focus-visible {
     #homepage .history-date { grid-row: 2; }
     #homepage .history-detail { grid-row: 3; }
     #homepage .history-separator { display: none; }
+  }
+  @media (max-width: 420px) {
+    #homepage .portrait { float: none; width: 108px; margin: 0 auto 18px; }
+  }
+  @media (prefers-color-scheme: dark) {
+    #homepage .brand-tsinghua .brand-logo, #homepage .brand-jilin .brand-logo, #homepage .brand-sjtu .brand-logo { filter: brightness(1.7) saturate(0.75); }
   }
   @media (pointer: coarse) {
     #homepage .contact a, #homepage .paper-links a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -153,9 +172,39 @@ a:focus-visible {
 }
 
 #homepage .visit-map-content {
-  max-width: 520px;
+  position: relative;
+  max-width: 320px;
   margin-inline: auto;
   text-align: center;
+}
+
+#homepage .visit-map.is-loading .visit-map-content {
+  min-height: 180px;
+}
+
+#homepage .visit-map.is-loading #mapmyvisitors-widget {
+  visibility: hidden;
+}
+
+#homepage .visit-map-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--secondary-ink);
+  font-size: 12px;
+}
+
+#homepage #mapmyvisitors-widget {
+  max-width: 100%;
+}
+
+/* Override the widget's fixed inline dimensions after viewport changes. */
+#homepage .mapmyvisitors-map {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 2.04;
+  background-size: 100% 100%;
 }
 
 #homepage .visit-map-content img,

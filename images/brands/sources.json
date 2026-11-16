@@ -1,0 +1,22 @@
+{
+  "bytedance.png": {
+    "page": "https://www.bytedance.com/?locale=en",
+    "source": "https://lf3-static.bytednsdoc.com/obj/eden-cn/shjpmmv_ljuhklafi/ljhwZthlaukjlkulzlp/images/Pn04bTfD5oKbB3x1NFLcQ3Bxn1b-20261029135132-20261029150506.png",
+    "note": "Official ByteDance symbol, used for Seed, ByteDance."
+  },
+  "jdt.svg": {
+    "page": "https://www.jdt.com.cn/",
+    "source": "https://img1.jcloudcs.com/jdt/header/jdt-logo.svg",
+    "note": "Official red JDT symbol; original vector geometry retained with fitted viewBox."
+  },
+  "existing-assets": [
+    "../THULogo.png",
+    "../JLULogo.png",
+    "../amaplogo.png"
+  ],
+  "sjtu.png": {
+    "page": "https://en.sjtu.edu.cn/",
+    "source": "https://en.sjtu.edu.cn/favicon.ico",
+    "note": "Official university emblem; largest ICO frame saved as PNG without changing the artwork."
+  }
+}
