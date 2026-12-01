@@ -117,6 +117,7 @@ a:focus-visible {
   #homepage .news { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 5px 17px; margin: 0; font-size: var(--author-size); }
   #homepage .news dt { color: var(--secondary-ink); font-variant-numeric: lining-nums tabular-nums; }
   #homepage .news dd { margin: 0; }
+  #homepage .news strong { font-weight: 600; }
   #homepage .publication-note { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: -6px 0 0; font-size: 12px; line-height: 1.5; color: var(--secondary-ink); }
   #homepage .publication-note span { white-space: nowrap; }
   #homepage .publication { display: grid; grid-template-columns: 154px minmax(0, 1fr); gap: 24px; align-items: center; margin: 24px 0 34px; }
